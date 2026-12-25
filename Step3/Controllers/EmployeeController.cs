@@ -12,13 +12,17 @@ namespace Step3.Controllers
     {
         IEmployeeService Service;
 
-        public EmployeeController()
+        public EmployeeController(IEmployeeService _Service)
         {
             // _service (instance of the EmployeeService)
-             Service = new EmployeeService();
+            // Service = new EmployeeService();
 
-            //Service = _Service;
+            Service = _Service;
 
+            //1.problem of code  
+
+            //what if i am goign the assign this work to the asp.ent core so then i can reduce my headache
+            //2. i want to assign this work new EmployeeService() to the asp.net core
 
         }
 
