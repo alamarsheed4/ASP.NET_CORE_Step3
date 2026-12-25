@@ -5,5 +5,11 @@ namespace Step3.Interfaces
     public interface IEmployeeService
     {
         List<Employee> GetEmployee();
+        Employee GetEmployeeById(int id);
+        Employee CreateEmployee(Employee employee);
+        Employee UpdateEmployee(int id, Employee employee);
+        bool DeleteEmployee(int id);
+
+
     }
 }
