@@ -10,24 +10,24 @@ namespace Step3.Controllers
     [Route("api/[Controller]")]
     public class EmployeeController: ControllerBase
     {
-        IEmployeeService Service;
+        //IEmployeeService Service;
 
-        public EmployeeController(IEmployeeService _Service)
-        {
-            // _service (instance of the EmployeeService)
-            // Service = new EmployeeService();
+        //public EmployeeController(IEmployeeService _Service)
+        //{
+        //    // _service (instance of the EmployeeService)
+        //    // Service = new EmployeeService();
 
-            Service = _Service;
+        //    Service = _Service;
 
-            //1.problem of code  
+        //    //1.problem of code  
 
-            //what if i am goign the assign this work to the asp.ent core so then i can reduce my headache
-            //2. i want to assign this work new EmployeeService() to the asp.net core
+        //    //what if i am goign the assign this work to the asp.ent core so then i can reduce my headache
+        //    //2. i want to assign this work new EmployeeService() to the asp.net core
 
-        }
+        //}
 
         [HttpGet("GetEmployees")]
-        public async Task<IActionResult> GetAllEmployees()
+        public async Task<IActionResult> GetAllEmployees([FromServices] IEmployeeService Service)
         {
             //var Data = employeeService.GetEmployee();
             List<Employee> Data = Service.GetEmployee().ToList();
@@ -35,7 +35,7 @@ namespace Step3.Controllers
         }
 
         [HttpPost("CreateEmployee")]
-        public IActionResult CreateEmployee( Employee employee)
+        public IActionResult CreateEmployee([FromServices] IEmployeeService Service, Employee employee)
         { 
 
             var newEmployee = Service.CreateEmployee(employee);
@@ -45,7 +45,7 @@ namespace Step3.Controllers
         }
 
         [HttpGet("GetEmployeeById/{id}")]
-        public IActionResult GetEmployeeById(int id)
+        public IActionResult GetEmployeeById([FromServices] IEmployeeService Service, int id)
         {       
 
             var data = Service.GetEmployeeById(id);
@@ -54,7 +54,7 @@ namespace Step3.Controllers
         }
 
         [HttpPut("UpdateEmployee/{id}")]
-        public IActionResult UpdateEmployee(int id, Employee employee)
+        public IActionResult UpdateEmployee([FromServices] IEmployeeService Service, int id, Employee employee)
         {
 
             var data = Service.UpdateEmployee(id, employee);
@@ -63,7 +63,7 @@ namespace Step3.Controllers
         }
 
         [HttpDelete("DeleteEmployee/{id}")]
-        public IActionResult DeleteEmployee(int id)
+        public IActionResult DeleteEmployee([FromServices] IEmployeeService Service, int id)
         {
 
             Service.DeleteEmployee(id);
