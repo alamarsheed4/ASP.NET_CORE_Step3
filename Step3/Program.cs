@@ -8,7 +8,9 @@ builder.Services.AddEndpointsApiExplorer(); // desc endpoints
 
 builder.Services.AddControllers();
 
-builder.Services.AddTransient<IEmployeeService, EmployeeService>();
+builder.Services.AddSingleton<ISingletonCoffee, CoffeeShopService>();
+builder.Services.AddScoped<IScopeCoffee, CoffeeShopService>();
+builder.Services.AddTransient<ITransientCoffee, CoffeeShopService>();
 
 var app = builder.Build();
 
